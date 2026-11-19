@@ -2,6 +2,27 @@
 
 Local analytics for the supplied synthetic charity-fund data. See [the PRD](docs/PRD.md) for scope and modelling decisions.
 
+After completing setup below, start the dashboard from the project folder:
+
+```sh
+./dashboard.sh original
+```
+
+The launcher uses `lsof` to check port 8501, replaces this project's Streamlit process
+if it is already listening there, and runs in the foreground. Press Ctrl+C to stop it.
+Set `FUND_DASHBOARD_PORT=8502` to use another port.
+
+`original` opens `data/clean/fund_analytics.duckdb`. If the default test database
+does not exist, create it using this checkout's importer:
+
+```sh
+FUND_ANALYTICS_DB="$PWD/data/clean/flexible_test.duckdb" venv/bin/python -m fund_analytics ingest
+```
+
+Run `./dashboard.sh test` to open it. To use another database built with the same
+schema, set `FUND_TEST_DB=/path/to/test.duckdb` when running `./dashboard.sh test`.
+Forecast artifacts must match the selected database.
+
 ## Setup
 
 Run from the project root using Python 3.12:
