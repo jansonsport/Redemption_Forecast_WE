@@ -163,3 +163,11 @@ Open **Forecasts → Monthly model comparison**, the single forecasting workspac
 Current daily outlook: November 2026 using observations through 30 October; no October 31 observations are invented. Current monthly outlook begins October 2026 after the last complete month, September. The different origins are shown explicitly.
 
 Daily artifacts use `selected-history-v2` under `data/clean/selected_forecasts/`. Monthly artifacts use `monthly-history-v2` under `data/clean/monthly_forecasts/`; stale versions require regeneration. Monthly generation retains original comparison metrics, settings and metadata as `previous_*` reference files and stores candidate validation scores. See [monthly history-selection results](docs/monthly_history_results.md).
+
+## Further improvements
+
+- Make it easier to select clients across existing groups and analyse them together. Let users switch between daily totals, monthly totals, and flows aggregated by day of the month to spot recurring patterns.
+- Simplify date selection with presets for common ranges, including a full calendar month selected by month and year.
+- Let users choose a window within a month, such as 1–10 March, and compare its total inflows, outflows, and net flow side by side across years. This would help test whether an apparent pattern holds up year after year.
+- Explore forecasting subscriptions and redemptions by trade date to model when clients make trade decisions. Compare those results with cash-date forecasts, which track when money moves.
+- Offer a choice of forecast charts. Use bars to compare forecast amounts by period, histograms to show how forecast values are distributed, and lines to track the forecast over time.
